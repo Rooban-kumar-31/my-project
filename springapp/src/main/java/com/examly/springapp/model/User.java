@@ -1,9 +1,13 @@
 package com.examly.springapp.model;
 
+import java.util.List;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
 @Entity
 public class User {
@@ -13,7 +17,20 @@ public class User {
     private String name;
     private String email;
     private String role;
+   
+    @OneToMany(mappedBy = "createdBy", cascade = CascadeType.ALL)
+    private List<Task> tasks;
 
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    private List<TaskAssignment> assignments;
+
+   
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    private List<Comment> comments;
+
+    
+    @OneToMany(mappedBy = "changedByUser", cascade = CascadeType.ALL)
+    private List<TaskStatusLog> statusLogs;
     public User() {}
 
     public Long getId() { return id; }

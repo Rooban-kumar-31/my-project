@@ -1,12 +1,16 @@
 package com.examly.springapp.model;
 
+import java.time.LocalDate;
+import java.util.List;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import java.time.LocalDate;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 
 @Entity
 public class Task {
@@ -22,6 +26,17 @@ public class Task {
     @ManyToOne
     @JoinColumn(name = "created_by")
     private User createdBy;
+    
+    @OneToMany(mappedBy = "task", cascade = CascadeType.ALL)
+    private List<Comment> comments;
+
+    
+    @OneToMany(mappedBy = "task", cascade = CascadeType.ALL)
+    private List<TaskAssignment> assignments;
+
+    
+    @OneToMany(mappedBy = "task", cascade = CascadeType.ALL)
+    private List<TaskStatusLog> statusLogs;
 
     public Task() {}
 
